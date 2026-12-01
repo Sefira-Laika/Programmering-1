@@ -4,21 +4,22 @@ namespace TeMaskine
 {
     class Program
     {
-        struct InputData
+        record struct InputData
         {
-            public int time; //Unit: minutes
-            public int sugarCubes; //Amount of cubes equivalent in powder.
-            public int temperature; // degrees celcius
-            public float milk; //Ratio: 1 = all milk, 0 = no milk
-            public bool teaInserted; //Tea sachet is inserted (Pretend sensor)
+            public int time = -1; //Unit: minutes
+            public int sugarCubes = -1; //Amount of cubes equivalent in powder.
+            public int temperature = -1; // degrees celcius
+            public float milk = -1; //Ratio: 1 = all milk, 0 = no milk
+            public bool teaInserted = false; //Tea sachet is inserted (Pretend sensor)
+            public InputData() { }
 
             public override string ToString() { return $"time: {time}\nsugarCubes: {sugarCubes}\ntemperature: {temperature}\nmilk: {milk}\nteaInserted {teaInserted}"; }
         }
         static int currentTemperatureDebugStep = 5;
         static int currentTemperature = 22;
         static bool heating = false;
+        static bool brewing = false;
         static int targetTemperature = 100;
-        static int timeLeft = -1;
         static void Main(string[] args)
         {
             InputData Input = UserInput();
@@ -35,19 +36,40 @@ namespace TeMaskine
             int y;
             while (heating)
             {
-                 Thread.Sleep(1000); //wait 1000 miliseconds
+                Thread.Sleep(1000); //wait 1000 miliseconds
                 (x, y) = Console.GetCursorPosition();
                 Console.SetCursorPosition(0, y - 1);// move cursor up to override last line
                 Console.WriteLine($"Temperature: {ReadTemperature()}");
             }
             string renderMinutes = Input.time.ToString("00");
             Console.WriteLine($"Brewing tea: {renderMinutes}:00");
-             Thread.Sleep(1000); //wait 1000 miliseconds
-            (x, y) = Console.GetCursorPosition();
-            Console.SetCursorPosition(0, y - 1);// move cursor up to override last line
-            Console.WriteLine("Brewing tea: 00:00"); // I got lazy and skipped counting seconds and converting to minutes using modulo 60
-            if (Input.sugarCubes != 0) { Console.WriteLine("Adding sugar and stirring...");  Thread.Sleep(1000); }
+            SetTimer(Input.time);
+            while (brewing)
+            {
+                TimeSpan timer = ReadTimer();
+                //pretending seconds are minutes
+                renderMinutes = timer.Seconds.ToString("00");
+                string renderSeconds = ((int)(timer.Milliseconds / 1000.0 * 60)).ToString("00");
+                (x, y) = Console.GetCursorPosition();
+                Console.SetCursorPosition(0, y - 1);// move cursor up to override last line
+                Console.WriteLine($"Brewing tea: {renderMinutes}:{renderSeconds}");
+            }
+
+            if (Input.sugarCubes != 0) { Console.WriteLine("Adding sugar and stirring..."); Thread.Sleep(1000); }
             Console.WriteLine("Tea has been brewed enjoy your tea.");
+            return;
+        }
+        static TimeSpan ReadTimer()
+        {
+            DateTime currentTime = DateTime.Now;
+            if (targetTime <= DateTime.Now) { brewing = false; return currentTime - currentTime; }
+            else return targetTime - currentTime;
+        }
+        static DateTime targetTime;
+        static void SetTimer(int minutes)
+        {
+            targetTime = DateTime.Now.AddSeconds(minutes);
+            brewing = true;
             return;
         }
         static int ReadTemperature()
