@@ -24,9 +24,29 @@ namespace TeMaskine
         {
             InputData Input = UserInput();
             Console.WriteLine(Input);
-            HeatAndBrew(Input);
+            Heat(Input);
+            Brew(Input);
+            AddSugar(Input);
+            Console.WriteLine("Tea has been brewed enjoy your tea.");
         }
-        static void HeatAndBrew(InputData Input)
+        static void Heat(InputData Input)
+        {
+            Console.WriteLine($"Liquid mixture is {Input.milk * 300} ml of milk and {(1 - Input.milk) * 300} ml of water");
+            Console.WriteLine($"Heating liquids to {Input.temperature}");
+            SetTemperature(Input.temperature);
+            Console.WriteLine($"Temperature: {currentTemperature}");
+            int x;
+            int y;
+            while (heating)
+            {
+                Thread.Sleep(1000); //wait 1000 miliseconds
+                (x, y) = Console.GetCursorPosition();
+                Console.SetCursorPosition(0, y - 1);// move cursor up to override last line
+                Console.WriteLine($"Temperature: {ReadTemperature()}");
+            }
+            return;
+        }
+        static void Brew(InputData Input)
         {
             Console.WriteLine($"Liquid mixture is {Input.milk * 300} ml of milk and {(1 - Input.milk) * 300} ml of water");
             Console.WriteLine($"Heating liquids to {Input.temperature}");
@@ -55,8 +75,11 @@ namespace TeMaskine
                 Console.WriteLine($"Brewing tea: {renderMinutes}:{renderSeconds}");
             }
 
-            if (Input.sugarCubes != 0) { Console.WriteLine("Adding sugar and stirring..."); Thread.Sleep(1000); }
-            Console.WriteLine("Tea has been brewed enjoy your tea.");
+            return;
+        }
+        static void AddSugar(InputData Input)
+        {
+            if (Input.sugarCubes != 0) { Console.WriteLine($"Adding {Input.sugarCubes} sugar cubes and stirring..."); Thread.Sleep(1000); }
             return;
         }
         static TimeSpan ReadTimer()
