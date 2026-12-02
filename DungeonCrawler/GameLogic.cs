@@ -1,4 +1,4 @@
-using Map;
+namespace DungeonCrawler;
 class GameLogic
 {
     start()
