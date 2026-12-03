@@ -5,8 +5,8 @@ class Map
 {
     public bool vertical = true;
     public bool horizontal = false;
-    bool[21][21] map;
-    IUnsignedNumber<byte>[21][21] mapContent;
+    bool[,] map = new bool[21,21];
+    byte[,] mapContent = new byte[21,21];
     public void Initialise()
     {
         //fill map with walls
@@ -14,7 +14,7 @@ class Map
         {
             for (int y = 0; y < 21; y++)
             {
-                map[x][y] = false;//movement allowed = false (Wall)
+                map[x,y] = false;//movement allowed = false (Wall)
             }
         }
         //Initialise map content array
@@ -22,14 +22,20 @@ class Map
         {
             for (int y = 0; y < 21; y++)
             {
-                mapContent[x][y] = 0;//default - Chance of enemy
+                mapContent[x,y] = 0;//default - Chance of enemy
             }
         }
         //Boss content region 10 - 19
         //Loot region 100-199
-        mapContent[16][13] = 10; //Boss - Exit opens after boss
-        mapContent[4][8] = 100; //Loot - Weapon of advantage
-        mapContent[16][3] = 101; //Loot - Armor of disadvantage (like DND)
+        mapContent[16,13] = 10; //Boss - Exit opens after boss
+        mapContent[4,8] = 100; //Loot - Weapon of advantage
+        mapContent[16, 3] = 101; //Loot - Armor of disadvantage (like DND)
+        mapContent[1, 10] = 1; //Coin
+        mapContent[10, 15] = 1; //Coin
+        mapContent[15, 14] = 1; //Coin
+        mapContent[15, 12] = 1; //Coin
+        mapContent[17, 14] = 1; //Coin
+        mapContent[17, 12] = 1; //Coin
 
         /*
         21-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX
@@ -37,12 +43,12 @@ class Map
         19-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX
         18-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX
         17-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX
-        15-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-  -XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX
-        14-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-  -XX-XX-XX-XX-  -  -  -XX-XX-XX-XX
+        15-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-C -XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX
+        14-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-  -XX-XX-XX-XX-C -  -C -XX-XX-XX-XX
         13-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-  -XX-XX-XX-XX-  -B -  -XX-XX-XX-XX
-        12-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-  -XX-XX-XX-XX-  -  -  -XX-XX-XX-XX
+        12-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-  -XX-XX-XX-XX-C -  -C -XX-XX-XX-XX
         11-XX-XX-XX-XX-XX-XX-XX-XX-XX-XX-  -XX-XX-XX-XX-XX-  -XX-XX-XX-XX-XX
-        10-XX-  -  -  -  -  -  -  -  -  -  -  -  -  -XX-XX-  -XX-XX-XX-XX-XX
+        10-XX-C -  -  -  -  -  -  -  -  -  -  -  -  -XX-XX-  -XX-XX-XX-XX-XX
         09-XX-  -XX-XX-XX-XX-XX-XX-XX-XX-  -XX-XX-XX-XX-XX-  -XX-XX-XX-XX-XX
         08-XX-  -  -  -L -XX-XX-XX-XX-XX-  -XX-XX-XX-XX-XX-  -XX-XX-XX-XX-XX
         07-XX-  -XX-XX-XX-XX-XX-XX-XX-XX-  -XX-XX-XX-XX-XX-  -XX-XX-XX-XX-XX
@@ -72,30 +78,33 @@ class Map
         bool east = map[x + 1, y];
         bool south = map[x, y - 1];
         bool west = map[x - 1, y];
-        return (north,east,south,west);
+        return (north, east, south, west);
     }
+
+    public byte Discovery(int x, int y) { return mapContent[x, y]; }
+
     void MakeTunnel(int x, int y, bool directionVertical, int targetPoint)
     {
         if (directionVertical)
         {
-            if (y < targetpoint)
+            if (y < targetPoint)
             {
-                for (int i = y; i <= targetPoint; i++) map[x][i] = true;
+                for (int i = y; i <= targetPoint; i++) map[x,i] = true;
             }
             else
             {
-                for (int i = y; i >= targetPoint; i--) map[x][i] = true;
+                for (int i = y; i >= targetPoint; i--) map[x,i] = true;
             }
         }
         else
         {
-            if (x < targetpoint)
+            if (x < targetPoint)
             {
-                for (int i = x; i <= targetPoint; i++) map[i][y] = true;
+                for (int i = x; i <= targetPoint; i++) map[i,y] = true;
             }
             else
             {
-                for (int i = x; i >= targetPoint; i--) map[i][y] = true;
+                for (int i = x; i >= targetPoint; i--) map[i,y] = true;
             }
         }
     }

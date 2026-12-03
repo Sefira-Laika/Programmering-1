@@ -4,6 +4,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        GameLogic.Start();
+        GameLogic game = new();
+        game.Start();
     }
 }

@@ -4,7 +4,7 @@
 [
   {
     "label": "Run C# Program",
-    "command": "dotnet run Src/Program.cs",
+    "command": "dotnet run DungeonCrawler/Program.cs --project DungeonCrawler/DungeonCrawler.csproj",
     //"args": [],
     // Env overrides for the command, will be appended to the terminal's environment from the settings.
     "env": { "foo": "bar" },
