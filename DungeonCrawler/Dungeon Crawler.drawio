@@ -1,0 +1,152 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="jzHT209d1gVOGWCqK-gZ">
+    <mxGraphModel dx="1414" dy="833" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="J6Uu3oGzMt428vUugtmo-49" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="855" width="640" x="880" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-48" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="690" width="240" x="590" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-4" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_1;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="GameLogic&lt;div&gt;(Start)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="100" x="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Map.Initialise" vertex="1">
+          <mxGeometry height="60" width="120" x="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-7" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-5" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_1;whiteSpace=wrap;perimeter=ellipsePerimeter;fillColor=#f8cecc;strokeColor=#b85450;" value="Map.Initialise" vertex="1">
+          <mxGeometry height="60" width="100" x="660" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-9" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Set all walkability&lt;div&gt;values to false&lt;/div&gt;&lt;div&gt;in bool map[21,21]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="100" x="660" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-11" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Set all Discovery&lt;div&gt;values to 0&lt;/div&gt;&lt;div&gt;in byte mapContent[21,21]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="100" x="660" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-13" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Set wanted discovery values for boss, coin and loot coordinates with mapContent array values" vertex="1">
+          <mxGeometry height="100" width="100" x="660" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-16" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Using&lt;br&gt;Map.MakeTunnel(x,y,direction,target)&lt;br&gt;to make tunnel system." vertex="1">
+          <mxGeometry height="60" width="200" x="610" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-15" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;" value="Return" vertex="1">
+          <mxGeometry height="60" width="100" x="660" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-17" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_1;whiteSpace=wrap;perimeter=ellipsePerimeter;fillColor=#f8cecc;strokeColor=#b85450;" value="Map.MakeTunnel" vertex="1">
+          <mxGeometry height="60" width="100" x="930" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-18" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;" value="Is tunnel vertical?&lt;br&gt;(along Y axis)" vertex="1">
+          <mxGeometry height="120" width="120" x="920" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-19" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-31" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-35" connectable="0" parent="J6Uu3oGzMt428vUugtmo-31" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-33" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-34" connectable="0" parent="J6Uu3oGzMt428vUugtmo-33" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.8" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-21" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;Is the target smaller than Y?" vertex="1">
+          <mxGeometry height="120" width="120" x="1160" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-22" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-23" connectable="0" parent="J6Uu3oGzMt428vUugtmo-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.8" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-39" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-43" connectable="0" parent="J6Uu3oGzMt428vUugtmo-39" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-40" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-42" connectable="0" parent="J6Uu3oGzMt428vUugtmo-40" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.6585" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-24" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;Is the target smaller than X?" vertex="1">
+          <mxGeometry height="120" width="120" x="920" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-25" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-27" connectable="0" parent="J6Uu3oGzMt428vUugtmo-25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.8286" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-29" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Mark all points in positive Y direction starting from X,Y as&lt;div&gt;walkable in&lt;/div&gt;&lt;div&gt;bool map[21,21]&lt;/div&gt;&lt;div&gt;until target is reached and marked as walkable too.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="160" x="1330" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Mark all points in negative Y direction starting from X,Y as&lt;div&gt;walkable in&lt;/div&gt;&lt;div&gt;bool map[21,21]&lt;/div&gt;&lt;div&gt;until target is reached and marked as walkable too.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="160" x="1140" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Mark all points in positive X direction starting from X,Y as&lt;div&gt;walkable in&lt;/div&gt;&lt;div&gt;bool map[21,21]&lt;/div&gt;&lt;div&gt;until target is reached and marked as walkable too.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="160" x="1081" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-37" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Mark all points in negative X direction starting from X,Y as&lt;div&gt;walkable in&lt;/div&gt;&lt;div&gt;bool map[21,21]&lt;/div&gt;&lt;div&gt;until target is reached and marked as walkable too.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="160" x="900" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-38" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;" value="Return" vertex="1">
+          <mxGeometry height="60" width="100" x="1200" y="1390" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-44" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-45" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-46" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-38">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="1020" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J6Uu3oGzMt428vUugtmo-47" edge="1" parent="1" source="J6Uu3oGzMt428vUugtmo-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="J6Uu3oGzMt428vUugtmo-38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
