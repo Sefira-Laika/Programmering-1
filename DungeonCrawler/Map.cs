@@ -83,6 +83,7 @@ class Map
 
     public byte Discovery(int x, int y) { return mapContent[x, y]; }
 
+    //Vertical refers too Y coordinate direction, north and south, and NOT up or down in the game world.
     void MakeTunnel(int x, int y, bool directionVertical, int targetPoint)
     {
         if (directionVertical)
