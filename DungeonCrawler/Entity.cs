@@ -4,8 +4,10 @@ class Entity
     static public int CalculateDiceRoll(string roll, bool advantage = false, bool disadvantage = false)
     {
         int[] diceRoll = [int.Parse(roll.Split('d')[0]), int.Parse(roll.Split('d')[1])];
-        int roll1 = DiceRoll(diceRoll[0], diceRoll[1]);
-        int roll2 = DiceRoll(diceRoll[0], diceRoll[1]);
+        int addition = 0;
+        if (roll.Contains('+')) addition = int.Parse(roll.Split('+')[1]); // for examples like 1d4+2
+        int roll1 = DiceRoll(diceRoll[0], diceRoll[1]) + addition;
+        int roll2 = DiceRoll(diceRoll[0], diceRoll[1]) + addition;
         if (disadvantage)
         { return Math.Min(roll1, roll2); }
         else if (advantage) { return Math.Max(roll1, roll2); }
