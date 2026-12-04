@@ -55,4 +55,6 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+#added manually
 DungeonCrawler/.$Dungeon Crawler.drawio.bkp
