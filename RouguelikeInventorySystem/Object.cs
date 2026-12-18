@@ -60,10 +60,22 @@ abstract class Object //Will be used for Character, Items, and Weapons (This def
     }
     protected double MultiplyPercentageByItself(double percentage, UInt64 times)
     {
-        return MultiplyPercentageByPercentage( percentage, percentage, times);
+        return MultiplyPercentageByPercentage(percentage, percentage, times);
 
     }
 }
+
+class Movable : Object
+{
+    abstract public double[] Position
+    {
+        public get => Position;
+        protected set => Position = value;
+    }
+    protected double[] velocity = [0, 0, 0];
+    protected double movementDirection;
+}
+
 
 abstract class Item : Object
 {
@@ -108,7 +120,7 @@ abstract class Item : Object
     //protected value for storing the value before split
     abstract protected double AttackChancePerKill_
     {
-        protected get => MultiplyPercentageByItself(AttackChancePerKill,Count);
+        protected get => MultiplyPercentageByItself(AttackChancePerKill, Count);
         protected set => AttackChancePerKill_ = value;
     }
     //Above 1 (100%) this value will have the nearest lower integer subtracted and put into AttacksPerKill
@@ -142,8 +154,31 @@ abstract class Item : Object
 
 abstract class Weapon : Item
 {
+    protected UInt64 level;
     //Used for randomizing upgrades
     protected int randomSeed;
-    
-
+    abstract public double AttackRange
+    {
+        public get => AttackRange * AttackRangePercentageModifier;
+        protected set => AttackRange = value;
+    }
+    public void Weapon()
+    {
+        // RandomSeed = (Number from random value generator)
+        level = 1;
+    }
+    public void ApplyWeaponUpgrade()
+    {
+        //Applies what weaponupgrade shows
+        level++;
+    }
+    protected Weapon WeaponUpgrade() //Uses it's own class or equivalent as return type so the values can easily be added.
+    {
+        //switch based on result from seed and level defines what will be upgraded next time it's chosen.
+    }
+    public string ShowWeaponUpgrade()
+    {
+        Weapon UpgradeValues = WeaponUpgrade();
+        // prints values so the user can see what changes if they choose the upgrade
+    }
 }

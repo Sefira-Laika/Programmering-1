@@ -3,12 +3,12 @@ namespace RouguelikeInventorySystem;
 class Inventory
 {
 
-    private Dictionary<string, Item> inventory;
-    private Dictionary<string, Weapon> weapons;
-    public void Inventory(String starterWeapon)
+    private Dictionary<string, Item> inventory; //unlimited
+    private Dictionary<Weapon> weapons; //limited amount
+    public void Inventory(Weapon starterWeapon)
     {
         inventory = [];
-        weapons = [(starterweapon, 1)];
+        weapons = [(starterWeapon.Name, starterWeapon)];
     }
 
 }
